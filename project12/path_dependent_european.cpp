@@ -14,7 +14,7 @@ PathDependentEuropean::PathDependentEuropean(const MJArray &look_at_times_,
 // definitions of methods
 unsigned long PathDependentEuropean::max_number_of_cash_flows() const
 {
-    return 1UL; // 1UL stands for 'one unsigned long'
+    return 1UL; 
 }
 
 MJArray PathDependentEuropean::possible_cash_flow_times() const
@@ -24,18 +24,14 @@ MJArray PathDependentEuropean::possible_cash_flow_times() const
     return tmp;
 }
 
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-// ! this method is (partially) responsible for determining payments of the option!!
-// is uses the object of the PayOffCall subclass (thePayOff), which previously took
-// as argument the final price of underlying. Since we are pricing arithmetic asian call,
-// this time it takes mean spot price of underlying.
+// This method calculates the payoff of a European option.
+// A European option depends only on the final spot price.
 unsigned long PathDependentEuropean::cash_flows(const MJArray &spot_values,
                                              std::vector<CashFlow> &generated_flows) const
 {
-    //double last = spot_values[spot_values.size() - 1];
-    double max = spot_values.max();
+    double last = spot_values[spot_values.size() - 1];
     generated_flows[0].time_index = 0UL;
-    generated_flows[0].amount = the_payoff(max);
+    generated_flows[0].amount = the_payoff(last);
 
     return 1UL;
 }

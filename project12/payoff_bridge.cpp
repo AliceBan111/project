@@ -1,5 +1,4 @@
 #include "payoff_bridge.h"
-#include <iostream>
 
 PayOffBridge::PayOffBridge(const PayOffBridge &original)
 {
@@ -22,7 +21,6 @@ PayOffBridge &PayOffBridge::operator=(const PayOffBridge &original)
     {
         delete thePayOffPtr;
         thePayOffPtr = original.thePayOffPtr->clone();
-        std::cout << "assignment operator has been used!\n";
     }
 
     return *this;
